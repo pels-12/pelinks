@@ -2,51 +2,45 @@
 
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
+import { Link } from 'react-router-dom';
 
 const services = [
   {
     id: 1,
-    title: "LED Display Screens",
-    description: "Transform your storefront or event space with vivid LED displays. Our screens deliver brilliant clarity in any lighting condition, perfect for retail, corporate lobbies, and outdoor advertising across Lagos and beyond.",
-    icon: "📺",
+    title: "Signage Systems",
+    description: "Internal and external signage manufactured and installed end-to-end. Fascias, pylons, totems, and illuminated letters built for durability and clarity.",
+    icon: "🪧",
     image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80"
   },
   {
     id: 2,
-    title: "ACP & Stainless Steel Cladding",
-    description: "Protect and beautify your building with premium cladding solutions. Our aluminum composite panels and stainless steel finishes are engineered to withstand harsh weather while maintaining a sharp, professional appearance year after year.",
+    title: "Total Interior Fit-Out",
+    description: "Showrooms and retail environments transformed into vibrant brand spaces. Joinery, furniture, POS, and finishes handled by one team.",
+    icon: "🏬",
+    image: "https://images.unsplash.com/photo-1585162423000-8d695e06aa24?w=800&q=80"
+  },
+  {
+    id: 3,
+    title: "Building Cladding",
+    description: "Large-format ACP and stainless solutions with clean lines and long-life performance. Weather-ready panels fabricated and installed with precision.",
     icon: "🏢",
     image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80"
   },
   {
-    id: 3,
-    title: "3D Channel Letters",
-    description: "Make your brand stand out day and night with custom illuminated channel letters. We fabricate precision-cut dimensional letters with LED lighting, ideal for storefronts, malls, and corporate headquarters.",
-    icon: "✨",
-    image: "https://images.unsplash.com/photo-1541746972996-4e0b0f43e02a?w=800&q=80"
-  },
-  {
     id: 4,
-    title: "Lightboxes & Flex Banners",
-    description: "Maximize visibility with our professional lightboxes and weather-resistant flex banners. Whether indoors or outdoors, we deliver advertising solutions that capture attention and endure the elements.",
-    icon: "💡",
-    image: "https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=800&q=80"
-  },
-  {
-    id: 5,
-    title: "Wayfinding & Directional Signage",
-    description: "Guide visitors effortlessly through your facility with clear, professional wayfinding systems. From office complexes to hotels and hospitals, we design intuitive signage that enhances the user experience.",
-    icon: "🧭",
+    title: "Digital & Wayfinding",
+    description: "LED displays, menu boards, and wayfinding systems that guide and inform. Smart, maintainable setups with nationwide support.",
+    icon: "📍",
     image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&q=80"
-  },
-  {
-    id: 6,
-    title: "Vehicle Branding",
-    description: "Turn your vehicles into mobile billboards with our expert vehicle wrapping and branding services. High-quality vinyl graphics designed to withstand Nigerian roads while promoting your business everywhere you go.",
-    icon: "🚗",
-    image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800&q=80"
   }
 ];
+
+const serviceLinkMap: Record<number, string> = {
+  1: "/pelinks-visuals/solutions#signage-systems",
+  2: "/pelinks-visuals/solutions#fit-out",
+  3: "/pelinks-visuals/solutions#building-cladding",
+  4: "/pelinks-visuals/solutions#wayfinding"
+};
 
 export default function PelinksVisualsServices() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -86,10 +80,10 @@ export default function PelinksVisualsServices() {
           className="text-center mb-16"
         >
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#003459] mb-4">
-            Our Services
+            Core Capabilities
           </h2>
           <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
-            Powering spaces with innovation, design, and technology.
+            Manufacturing and installation services that take you from brief to final fix.
           </p>
         </motion.div>
 
@@ -132,12 +126,15 @@ export default function PelinksVisualsServices() {
                 </p>
 
                 {/* Learn More Link */}
-                <button className="inline-flex items-center gap-2 text-[#007EA7] font-semibold hover:gap-3 transition-all duration-300">
+                <Link
+                  to={serviceLinkMap[service.id] || '/pelinks-visuals/solutions'}
+                  className="inline-flex items-center gap-2 text-[#007EA7] font-semibold hover:gap-3 transition-all duration-300"
+                >
                   Learn More
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
-                </button>
+                </Link>
               </div>
             </motion.div>
           ))}
@@ -162,7 +159,7 @@ export default function PelinksVisualsServices() {
             </a>
             
             <a
-              href="/gallery"
+              href="/pelinks-visuals/gallery"
               className="inline-flex items-center justify-center px-8 py-4 bg-white border-2 border-[#003459] text-[#003459] font-semibold text-lg rounded-lg hover:bg-[#003459] hover:text-white transition-all duration-300 shadow-md hover:shadow-lg hover:scale-105"
             >
               View Our Gallery

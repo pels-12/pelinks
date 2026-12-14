@@ -20,17 +20,7 @@ const fadeUp = {
 };
 
 export default function ServiceTemplate({ title, subtitle, description, items, images = [] }: ServiceTemplateProps) {
-  // Default placeholder images if none provided
-  const defaultImages = [
-    '/images/placeholder-signage.jpg',
-    '/images/placeholder-led.jpg',
-    '/images/placeholder-smart-home.jpg',
-    '/images/placeholder-security.jpg',
-    '/images/placeholder-automation.jpg',
-    '/images/placeholder-cctv.jpg'
-  ];
-
-  const displayImages = images.length > 0 ? images : defaultImages;
+  const displayImages = images.length > 0 ? images : Array<string>(6).fill('');
 
   return (
     <div className="bg-[#001829] text-[#F5F5F5] min-h-screen">
@@ -103,14 +93,16 @@ export default function ServiceTemplate({ title, subtitle, description, items, i
                   key={index}
                   className="relative aspect-square rounded-xl overflow-hidden bg-[#003459]/40 border border-[#007EA7]/30 group hover:border-[#007EA7]/60 transition-all duration-300"
                 >
-                  <img
+                  {image && <img
                     src={image}
                     alt={`${title} solution ${index + 1}`}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                     onError={(e) => {
                       e.target.style.display = 'none';
                     }}
-                  />
+                  />}
                   <div className="absolute inset-0 flex items-center justify-center text-[#BFC7CE] text-sm text-center p-4">
                     Image placeholder – {title} solution {index + 1}
                   </div>

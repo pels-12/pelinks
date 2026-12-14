@@ -34,6 +34,32 @@ export default function QuotationPDFView() {
         setLineItems(itemsData || []);
       } catch (error) {
         console.error('Error fetching quote:', error);
+        const sampleQuote = {
+          quote_number: 'PSL/QUO/2025/001',
+          date: '2025-01-01',
+          valid_until: '2025-01-15',
+          job_order_number: 'JO/2025/001',
+          scope_of_work: 'Sample scope of work for signage and branding package.',
+          currency: 'NGN',
+          payment_terms: '70% upfront, 30% on completion',
+          notes: 'This is a sample quotation preview.',
+        } as any;
+        const sampleClient = {
+          name: 'Acme Industries',
+          company: 'Acme HQ',
+          address: '123 Sample Street',
+          city: 'Lagos',
+          email: 'contact@acme.test',
+          phone: '+234 800 000 0000',
+        } as any;
+        const sampleItems = [
+          { description: 'LED Facia Sign', quantity: 2, unit_price: 250000 },
+          { description: 'Pylon Signage', quantity: 1, unit_price: 450000 },
+          { description: 'Installation & Logistics', quantity: 1, unit_price: 150000 },
+        ];
+        setQuote(sampleQuote);
+        setClient(sampleClient);
+        setLineItems(sampleItems);
       } finally {
         setLoading(false);
       }

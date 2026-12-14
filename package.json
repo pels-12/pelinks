@@ -1,4 +1,11 @@
 {
+  "name": "pelinks-website-root",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "npm run start --prefix pelinksweb",
+    "start": "npm run start --prefix pelinksweb",
+    "build": "npm run build --prefix pelinksweb"
+  },
   "dependencies": {
     "@tailwindcss/postcss": "^4.1.17",
     "web-vitals": "^5.1.0"

@@ -27,7 +27,7 @@ function MobileMenu({ isOpen, items, onClose, onLoginClick }: MobileMenuProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="fixed inset-0 z-50 lg:hidden"
+          className="fixed inset-0 z-50 min-[1440px]:hidden"
         >
           {/* Close Button - Outside overlay for proper functionality */}
           <button

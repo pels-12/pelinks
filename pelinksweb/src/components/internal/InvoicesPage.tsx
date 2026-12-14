@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { supabase } from '../../contexts/AuthContext';
+import InvoicePaymentsModal from './InvoicePaymentsModal';
 
 interface Invoice {
   id: string;
@@ -20,6 +21,7 @@ export default function InvoicesPage() {
   const [invoices, setInvoices] = useState<Invoice[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState('all');
+  const [paymentTarget, setPaymentTarget] = useState<Invoice | null>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -27,6 +29,7 @@ export default function InvoicesPage() {
   }, []);
 
   const fetchInvoices = async () => {
+    setLoading(true);
     try {
       let query = supabase
         .from('invoices')
@@ -251,6 +254,16 @@ export default function InvoicesPage() {
                       whileHover={{ scale: 1.05 }}
                       onClick={(e) => {
                         e.stopPropagation();
+                        setPaymentTarget(invoice);
+                      }}
+                      className="text-blue-400 hover:text-blue-300 transition text-sm"
+                    >
+                      💳 Payment
+                    </motion.button>
+                    <motion.button
+                      whileHover={{ scale: 1.05 }}
+                      onClick={(e) => {
+                        e.stopPropagation();
                         handleDelete(invoice.id);
                       }}
                       className="text-red-400 hover:text-red-300 transition text-sm"
@@ -263,6 +276,22 @@ export default function InvoicesPage() {
             </motion.div>
           ))}
         </motion.div>
+      )}
+
+      {paymentTarget && (
+        <InvoicePaymentsModal
+          invoice={{
+            id: paymentTarget.id,
+            invoice_number: paymentTarget.invoice_number,
+            total: paymentTarget.total,
+            currency: paymentTarget.currency,
+          }}
+          onClose={() => setPaymentTarget(null)}
+          onSaved={async () => {
+            await fetchInvoices();
+            setPaymentTarget(null);
+          }}
+        />
       )}
     </div>
   );

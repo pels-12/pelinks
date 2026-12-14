@@ -48,7 +48,7 @@ export default function ClientsSection() {
   }, [isInView]);
 
   return (
-    <section ref={sectionRef} className="relative py-16 lg:py-20 px-6 bg-[#002b48] overflow-hidden">
+    <section id="clients" ref={sectionRef} className="relative py-16 lg:py-20 px-6 bg-[#002b48] overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-[#00243a] via-[#002b48] to-[#001f33] opacity-95" />
       <div className="max-w-7xl mx-auto relative z-10">
         <motion.div

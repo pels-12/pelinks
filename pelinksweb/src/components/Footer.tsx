@@ -50,7 +50,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link 
-                  to="/about" 
+                  to="/#about"
                   className="text-[#BFC7CE] hover:text-[#007EA7] hover:scale-105 transition-all duration-200 inline-block text-sm sm:text-base"
                 >
                   About Us

@@ -4,23 +4,23 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const solutionsItems = [
-  "Smart Displays",
-  "Visual Branding",
-  "Installation & Fabrication",
-  "Maintenance Services",
-  "Pricing Overview",
-  "Portfolio Showcase",
-  "Partner Program"
+  { label: "Smart Displays", href: "/pelinks-visuals/solutions#smart-displays" },
+  { label: "Visual Branding", href: "/pelinks-visuals/solutions#visual-branding" },
+  { label: "Installation & Fabrication", href: "/pelinks-visuals/solutions#installation" },
+  { label: "Maintenance Services", href: "/pelinks-visuals/solutions#maintenance" },
+  { label: "Pricing Overview", href: "/pelinks-visuals/solutions#pricing" },
+  { label: "Portfolio Showcase", href: "/pelinks-visuals/solutions#portfolio" },
+  { label: "Partner Program", href: "/pelinks-visuals/solutions#partners" }
 ];
 
 const helpDeskItems = [
-  "About Pelinks Visuals",
-  "Company Info",
-  "Contact Us",
-  "Online Support",
-  "FAQs",
-  "Visual Design Guidelines",
-  "Submit Feedback"
+  { label: "About Pelinks Visuals", href: "/pelinks-visuals/help#about" },
+  { label: "Company Info", href: "/pelinks-visuals/help#company" },
+  { label: "Contact Us", href: "/pelinks-visuals/help#contact" },
+  { label: "Online Support", href: "/pelinks-visuals/help#support" },
+  { label: "FAQs", href: "/pelinks-visuals/help#faqs" },
+  { label: "Visual Design Guidelines", href: "/pelinks-visuals/help#guidelines" },
+  { label: "Submit Feedback", href: "/pelinks-visuals/help#feedback" }
 ];
 
 export default function PelinksVisualsNavbar() {
@@ -62,28 +62,34 @@ export default function PelinksVisualsNavbar() {
               <img
                 src="/images/PELINKS LOGO WITHOUT  TAGLINE PNG FORMAT.png"
                 alt="Pelinks Visuals"
-                className="h-16 w-auto"
+                className="h-24 sm:h-28 w-auto object-contain"
               />
             </div>
 
             <div className="hidden lg:flex items-center gap-8">
               <a
-                href="/visuals/brand"
+                href="/pelinks-visuals/brand"
                 className="text-[#003459] font-semibold hover:text-[#007EA7] transition-colors"
               >
                 Brand
               </a>
               <a
-                href="/visuals/print"
+                href="/pelinks-visuals/print"
                 className="text-[#003459] font-semibold hover:text-[#007EA7] transition-colors"
               >
                 Print
               </a>
               <a
-                href="/visuals/package"
+                href="/pelinks-visuals/package"
                 className="text-[#003459] font-semibold hover:text-[#007EA7] transition-colors"
               >
                 Package
+              </a>
+              <a
+                href="/pelinks-visuals/gallery"
+                className="text-[#003459] font-semibold hover:text-[#007EA7] transition-colors"
+              >
+                Gallery
               </a>
 
               <DropdownMenu
@@ -182,14 +188,17 @@ export default function PelinksVisualsNavbar() {
               className="lg:hidden bg-white border-t border-gray-200 overflow-hidden"
             >
               <div className="px-4 py-4 space-y-4">
-                <a href="/visuals/brand" className="block text-[#003459] font-semibold py-2">
+                <a href="/pelinks-visuals/brand" className="block text-[#003459] font-semibold py-2">
                   Brand
                 </a>
-                <a href="/visuals/print" className="block text-[#003459] font-semibold py-2">
+                <a href="/pelinks-visuals/print" className="block text-[#003459] font-semibold py-2">
                   Print
                 </a>
-                <a href="/visuals/package" className="block text-[#003459] font-semibold py-2">
+                <a href="/pelinks-visuals/package" className="block text-[#003459] font-semibold py-2">
                   Package
+                </a>
+                <a href="/pelinks-visuals/gallery" className="block text-[#003459] font-semibold py-2">
+                  Gallery
                 </a>
 
                 <MobileDropdown label="Solutions" items={solutionsItems} />
@@ -214,7 +223,7 @@ function DropdownMenu({
   setActiveDropdown
 }: {
   label: string;
-  items: string[];
+  items: { label: string; href: string }[];
   activeDropdown: string | null;
   setActiveDropdown: (val: string | null) => void;
 }) {
@@ -250,10 +259,10 @@ function DropdownMenu({
             {items.map((item, idx) => (
               <a
                 key={idx}
-                href={`#${item.toLowerCase().replace(/\s+/g, '-')}`}
+                href={item.href}
                 className="block px-4 py-2 text-sm text-[#003459] hover:bg-[#007EA7]/10 hover:text-[#007EA7] transition-colors"
               >
-                {item}
+                {item.label}
               </a>
             ))}
           </motion.div>
@@ -263,7 +272,7 @@ function DropdownMenu({
   );
 }
 
-function MobileDropdown({ label, items }: { label: string; items: string[] }) {
+function MobileDropdown({ label, items }: { label: string; items: { label: string; href: string }[] }) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -295,10 +304,10 @@ function MobileDropdown({ label, items }: { label: string; items: string[] }) {
             {items.map((item, idx) => (
               <a
                 key={idx}
-                href={`#${item.toLowerCase().replace(/\s+/g, '-')}`}
+                href={item.href}
                 className="block text-sm text-[#003459] py-1 hover:text-[#007EA7]"
               >
-                {item}
+                {item.label}
               </a>
             ))}
           </motion.div>

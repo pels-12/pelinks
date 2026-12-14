@@ -98,6 +98,7 @@ export default function ServicesSection() {
 
   return (
     <section
+      id="services"
       ref={sectionRef}
       className="relative w-full bg-[#002235] py-16 md:py-24 px-4 sm:px-6 lg:px-12"
     >

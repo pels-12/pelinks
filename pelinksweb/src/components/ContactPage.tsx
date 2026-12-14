@@ -15,8 +15,16 @@ export default function ContactPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
-    console.log('Form submitted:', formData);
+    const message = [
+      'Hello Pelinks Synergy, I would like to make an enquiry.',
+      `Name: ${formData.fullName}`,
+      `Email: ${formData.email}`,
+      `Phone: ${formData.phone}`,
+      `Service: ${formData.service}`,
+      formData.message
+    ].join('\n');
+    window.dispatchEvent(new CustomEvent('pelinks:lead', { detail: 'contact_whatsapp_handoff' }));
+    window.open(`https://wa.me/2347030103285?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {

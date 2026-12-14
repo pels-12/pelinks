@@ -1,8 +1,7 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import './App.css';
-import PreLanding from './PreLanding';
 import HomePage from './HomePage';
 import PelinksVisuals from './PelinksVisuals';
 import ContactPage from './components/ContactPage';
@@ -25,6 +24,12 @@ import PelinksImprintPage from './components/services/PelinksImprintPage';
 import FabricationConstructionPage from './components/services/FabricationConstructionPage';
 import ProcurementContractsPage from './components/services/ProcurementContractsPage';
 import ITConsultancyPage from './components/services/ITConsultancyPage';
+import VisualsBrandPage from './components/visuals/VisualsBrandPage';
+import VisualsPrintPage from './components/visuals/VisualsPrintPage';
+import VisualsPackagePage from './components/visuals/VisualsPackagePage';
+import VisualsSolutionsPage from './components/visuals/VisualsSolutionsPage';
+import VisualsHelpPage from './components/visuals/VisualsHelpPage';
+import VisualsGalleryPage from './components/visuals/VisualsGalleryPage';
 import FloatingActions from './components/FloatingActions';
 import { AuthProvider } from './contexts/AuthContext';
 import { ProtectedRoute } from './components/internal/ProtectedRoute';
@@ -35,18 +40,20 @@ import ClientsPage from './components/internal/ClientsPage';
 import QuotationsPage from './components/internal/QuotationsPage';
 import QuotationForm from './components/internal/QuotationForm';
 import QuotationPDFView from './components/internal/QuotationPDFView';
+import QuotationDetail from './components/internal/QuotationDetail';
 import InvoicesPage from './components/internal/InvoicesPage';
 import InvoiceForm from './components/internal/InvoiceForm';
 import InvoicePDFView from './components/internal/InvoicePDFView';
+import InvoiceDetail from './components/internal/InvoiceDetail';
 import SettingsPage from './components/internal/SettingsPage';
 
 function AppContent() {
   const location = useLocation();
   const isInternalRoute = location.pathname.startsWith('/internal');
-  const [showPreLanding, setShowPreLanding] = useState(() => {
-    const hasHash = Boolean(location.hash);
-    return location.pathname === '/' && !hasHash;
-  });
+
+  useEffect(() => {
+    window.dispatchEvent(new Event('pelinks:route-change'));
+  }, [location.pathname]);
 
   useEffect(() => {
     if (!location.hash) return;
@@ -59,14 +66,16 @@ function AppContent() {
     return () => clearTimeout(timeout);
   }, [location.hash]);
 
-  const handlePreLandingComplete = () => {
-    setShowPreLanding(false);
-  };
-
   const appRoutes = (
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/pelinks-visuals" element={<PelinksVisuals />} />
+      <Route path="/pelinks-visuals/brand" element={<VisualsBrandPage />} />
+      <Route path="/pelinks-visuals/print" element={<VisualsPrintPage />} />
+      <Route path="/pelinks-visuals/package" element={<VisualsPackagePage />} />
+      <Route path="/pelinks-visuals/solutions" element={<VisualsSolutionsPage />} />
+      <Route path="/pelinks-visuals/help" element={<VisualsHelpPage />} />
+      <Route path="/pelinks-visuals/gallery" element={<VisualsGalleryPage />} />
       <Route path="/services/pelinks-visuals" element={<PelinksVisualsPage />} />
       <Route path="/services/pelinks-solutions" element={<PelinksSolutionsPage />} />
       <Route path="/services/pelinks-imprint" element={<PelinksImprintPage />} />
@@ -100,9 +109,11 @@ function AppContent() {
         <Route path="clients" element={<ClientsPage />} />
         <Route path="quotes" element={<QuotationsPage />} />
         <Route path="quotes/new" element={<QuotationForm />} />
+        <Route path="quotes/:id" element={<QuotationDetail />} />
         <Route path="quotes/:id/pdf" element={<QuotationPDFView />} />
         <Route path="invoices" element={<InvoicesPage />} />
         <Route path="invoices/new" element={<InvoiceForm />} />
+        <Route path="invoices/:id" element={<InvoiceDetail />} />
         <Route path="invoices/:id/pdf" element={<InvoicePDFView />} />
         <Route path="settings" element={<SettingsPage />} />
         <Route index element={<Navigate to="dashboard" replace />} />
@@ -112,16 +123,8 @@ function AppContent() {
 
   return (
     <div className="App">
-      {isInternalRoute ? (
-        appRoutes
-      ) : showPreLanding ? (
-        <PreLanding onComplete={handlePreLandingComplete} />
-      ) : (
-        <>
-          {appRoutes}
-          <FloatingActions />
-        </>
-      )}
+      {appRoutes}
+      {!isInternalRoute && <FloatingActions />}
     </div>
   );
 }

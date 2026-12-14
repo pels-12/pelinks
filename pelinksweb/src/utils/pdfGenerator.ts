@@ -1,11 +1,12 @@
-import jsPDF from 'jspdf';
-import html2canvas from 'html2canvas';
-
 export const generateQuotationPDF = async (
   quoteElement: HTMLElement,
   quoteNumber: string
 ) => {
   try {
+    const [{ default: jsPDF }, { default: html2canvas }] = await Promise.all([
+      import('jspdf'),
+      import('html2canvas')
+    ]);
     // Capture the HTML as canvas
     const canvas = await html2canvas(quoteElement, {
       backgroundColor: '#001829',
@@ -52,6 +53,10 @@ export const generateInvoicePDF = async (
   invoiceNumber: string
 ) => {
   try {
+    const [{ default: jsPDF }, { default: html2canvas }] = await Promise.all([
+      import('jspdf'),
+      import('html2canvas')
+    ]);
     const canvas = await html2canvas(invoiceElement, {
       backgroundColor: '#001829',
       scale: 2,

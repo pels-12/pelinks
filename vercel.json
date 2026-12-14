@@ -11,8 +11,64 @@
   ],
   "routes": [
     {
-      "src": "/(.*)",
+      "src": "/static/(?:js|css)/[^/]+\\.[a-f0-9]{8,}(?:\\.chunk)?\\.(?:js|css)$",
+      "headers": { "Cache-Control": "public, max-age=31536000, immutable" },
+      "continue": true
+    },
+    {
+      "src": "/(?:pelinksweb/)?(?:internal(?:/.*)?|under-construction/?|404\\.html)$",
+      "headers": { "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "private, no-store" },
+      "continue": true
+    },
+    {
+      "src": "/imprint$",
+      "status": 308,
+      "headers": { "Location": "/imprint/" }
+    },
+    {
+      "src": "/imprint/$",
+      "dest": "/pelinksweb/imprint/index.html"
+    },
+    {
+      "src": "/imprint/index\\.html$",
+      "status": 308,
+      "headers": { "Location": "/imprint/" }
+    },
+    {
+      "src": "/index\\.html$",
+      "status": 308,
+      "headers": { "Location": "/" }
+    },
+    {
+      "src": "/about/?$",
+      "status": 308,
+      "headers": { "Location": "/#about" }
+    },
+    {
+      "src": "/$",
+      "dest": "/pelinksweb/index.html"
+    },
+    {
+      "src": "/(internal)(?:/.*)?$",
+      "dest": "/pelinksweb/$1/index.html"
+    },
+    {
+      "src": "/(pelinks-visuals(?:/(?:brand|print|package|solutions|help|gallery))?|services/(?:pelinks-visuals|pelinks-solutions|pelinks-imprint|fabrication-construction|procurement-contracts|it-consultancy)|contact|gallery|industries(?:/(?:real-estate|retail|hospitality|government|education|healthcare|banking|oil-gas|religious|manufacturing))?|under-construction)/$",
+      "status": 308,
+      "headers": { "Location": "/$1" }
+    },
+    {
+      "src": "/(pelinks-visuals(?:/(?:brand|print|package|solutions|help|gallery))?|services/(?:pelinks-visuals|pelinks-solutions|pelinks-imprint|fabrication-construction|procurement-contracts|it-consultancy)|contact|gallery|industries(?:/(?:real-estate|retail|hospitality|government|education|healthcare|banking|oil-gas|religious|manufacturing))?|under-construction)$",
+      "dest": "/pelinksweb/$1/index.html"
+    },
+    {
+      "src": "/(static/.*|images/.*|imprint/.*|[^/]+\\.(?:txt|xml|ico|png|jpg|json|js|map))$",
       "dest": "/pelinksweb/$1"
+    },
+    {
+      "src": "/(.*)",
+      "status": 404,
+      "dest": "/pelinksweb/404.html"
     }
   ]
 }

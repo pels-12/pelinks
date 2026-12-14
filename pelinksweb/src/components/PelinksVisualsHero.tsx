@@ -51,7 +51,7 @@ export default function PelinksVisualsHero() {
             className="inline-flex items-center gap-2 px-4 py-2 bg-[#007EA7]/10 border border-[#007EA7]/20 rounded-full mb-6"
           >
             <div className="w-2 h-2 bg-[#007EA7] rounded-full animate-pulse" />
-            <span className="text-sm font-semibold text-[#003459]">Professional Signage Solutions</span>
+            <span className="text-sm font-semibold text-[#003459]">Professional Sign Makers for modern brands</span>
           </motion.div>
 
           {/* Main Headline */}
@@ -61,8 +61,8 @@ export default function PelinksVisualsHero() {
             transition={{ duration: 0.7, delay: 0.3 }}
             className="text-5xl sm:text-6xl lg:text-7xl font-bold text-[#003459] leading-tight mb-6"
           >
-            Pelinks Visuals
-            <span className="block text-[#007EA7] mt-2">Signage & Cladding Solutions</span>
+            Professional Sign Makers
+            <span className="block text-[#007EA7] mt-2">Global brand implementation for Africa</span>
           </motion.h1>
 
           {/* Subheadline */}
@@ -70,9 +70,18 @@ export default function PelinksVisualsHero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.5 }}
-            className="text-lg sm:text-xl text-gray-700 leading-relaxed mb-10 max-w-2xl"
+            className="text-lg sm:text-xl text-gray-700 leading-relaxed mb-6 max-w-3xl"
           >
-            We deliver innovative signage systems and premium cladding solutions built to last. From LED displays to architectural facades, our team brings precision craftsmanship and technical expertise to every project across Nigeria.
+            We manufacture and install internal, external, and digital signage, POS displays, furniture, and building cladding for forward-thinking brands. End-to-end delivery from design through fabrication, rollout, and maintenance.
+          </motion.p>
+
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.6 }}
+            className="text-base sm:text-lg text-[#003459] font-semibold mb-8"
+          >
+            Since 2010 — trusted rollouts, on-time installs, sensible budgets.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -80,27 +89,40 @@ export default function PelinksVisualsHero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.7 }}
-            className="flex flex-col sm:flex-row gap-4 mb-16"
+            className="flex flex-col sm:flex-row gap-4 mb-10"
           >
             <a
               href="/contact"
               className="inline-flex items-center justify-center px-8 py-4 bg-[#007EA7] text-white font-semibold text-lg rounded-lg hover:bg-[#006891] transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 active:scale-100"
             >
-              Request a Consultation
+              Get in Touch
               <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </a>
             
             <a
-              href="/gallery"
+              href="/pelinks-visuals/gallery"
               className="inline-flex items-center justify-center px-8 py-4 bg-white border-2 border-[#003459] text-[#003459] font-semibold text-lg rounded-lg hover:bg-[#003459] hover:text-white transition-all duration-300 shadow-md hover:shadow-lg hover:scale-105 active:scale-100"
             >
-              View Gallery
+              View Our Work
               <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
             </a>
+          </motion.div>
+
+          {/* Trust strip */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.75 }}
+            className="flex flex-wrap items-center gap-4 sm:gap-6 mb-12 text-xs sm:text-sm text-gray-500"
+          >
+            <span className="font-semibold text-[#003459]">Brands that trust us:</span>
+            {["Hyundai", "KFC", "Mitsubishi", "YMCA", "HSBC"].map((name) => (
+              <span key={name} className="px-3 py-1 bg-white/70 border border-gray-200 rounded-full shadow-sm">{name}</span>
+            ))}
           </motion.div>
 
           {/* Key Features Grid */}
@@ -111,9 +133,9 @@ export default function PelinksVisualsHero() {
             className="grid grid-cols-2 sm:grid-cols-3 gap-6"
           >
             {[
-              { icon: "⚡", label: "10+ Years Experience" },
-              { icon: "🏆", label: "ISO Certified" },
-              { icon: "🛠️", label: "Full Installation" }
+              { icon: "🌍", label: "Multi-site rollout ready" },
+              { icon: "🏭", label: "In-house fabrication" },
+              { icon: "🛠️", label: "Install, maintain, support" }
             ].map((feature, index) => (
               <div key={index} className="flex items-center gap-3 bg-white/60 backdrop-blur-sm px-4 py-3 rounded-lg border border-gray-200/50">
                 <span className="text-2xl">{feature.icon}</span>

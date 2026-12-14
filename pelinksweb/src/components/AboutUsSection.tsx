@@ -113,7 +113,7 @@ export default function AboutUsSection() {
   };
 
   return (
-    <section ref={sectionRef} className="relative py-20 lg:py-28 px-6 bg-[#003459] overflow-hidden">
+    <section id="about" ref={sectionRef} className="relative py-20 lg:py-28 px-6 bg-[#003459] overflow-hidden">
       {/* Faded Background Image */}
       <div className="absolute inset-0 opacity-[0.08]">
         <div 
@@ -193,7 +193,7 @@ export default function AboutUsSection() {
                 className="mt-6 flex justify-start"
               >
                 <a
-                  href="/about"
+                  href="/#services"
                   className="inline-flex items-center gap-2 px-8 py-4 bg-[#007EA7] text-white font-semibold text-lg rounded-lg hover:bg-[#006891] transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-[#007EA7]/30 hover:scale-105"
                 >
                   Read More
@@ -278,6 +278,37 @@ export default function AboutUsSection() {
             </div>
           </motion.div>
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7, delay: 0.4 }}
+          className="mt-16 mx-auto flex max-w-3xl flex-col items-center overflow-hidden rounded-2xl border border-[#007EA7]/30 bg-[#001a2b]/35 px-8 pt-6 shadow-xl shadow-[#001a2b]/20 sm:flex-row sm:gap-8 sm:px-10"
+          aria-labelledby="ceo-name"
+        >
+          <div className="relative flex h-48 w-40 shrink-0 items-end justify-center">
+            <div className="absolute bottom-8 h-32 w-32 rounded-full bg-[#007EA7]/25 blur-2xl" />
+            <img
+              src="/images/pelumi-ceo-glow.png"
+              alt="Pelumi, Founder and CEO of Pelinks Synergy Ltd."
+              className="relative z-10 h-full w-full object-contain object-bottom drop-shadow-[0_0_16px_rgba(0,126,167,0.28)]"
+            />
+          </div>
+          <div className="pb-8 pt-5 text-center sm:py-8 sm:text-left">
+            <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-[#007EA7]">
+              Leadership
+            </p>
+            <h3 id="ceo-name" className="text-3xl font-bold text-[#F5F5F5]">
+              Pelumi
+            </h3>
+            <p className="mt-2 text-base text-[#F5F5F5]/75">
+              Founder &amp; Chief Executive Officer
+            </p>
+            <p className="mt-1 text-sm text-[#F5F5F5]/60">
+              Pelinks Synergy Ltd.
+            </p>
+          </div>
+        </motion.div>
 
         {/* Stats Row */}
         <motion.div

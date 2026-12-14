@@ -58,6 +58,7 @@ function Navbar({ onLoginClick }: NavbarProps) {
       submenu: [
         { label: 'Pelinks Visuals', href: '/pelinks-visuals', isRoute: true },
         { label: 'Pelinks Solutions', href: '/services/pelinks-solutions', isRoute: true },
+        { label: 'Pelinks Imprint', href: '/imprint', isRoute: false },
       ],
     },
     {
@@ -103,14 +104,14 @@ function Navbar({ onLoginClick }: NavbarProps) {
         }`}
       >
         <div className="w-full max-w-[95%] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between lg:justify-start">
+          <div className="flex items-center justify-between min-[1440px]:justify-start">
             {/* Logo - Home Button */}
-            <Link to="/" className="flex-shrink-0 mx-auto lg:mx-0 lg:ml-40 xl:ml-48">
+            <Link to="/" className="flex-shrink-0 mx-auto min-[1440px]:mx-0 min-[1440px]:ml-[clamp(0px,calc(100vw-1440px),192px)]">
               <Logo className="cursor-pointer" />
             </Link>
 
             {/* Desktop Menu - Center */}
-            <div className="hidden lg:flex items-center gap-6 xl:gap-8 flex-1 justify-center">
+            <div className="hidden min-[1440px]:flex items-center gap-8 flex-1 justify-center">
               {menuItems.map((item) =>
                 item.submenu ? (
                   <div key={item.label}>
@@ -141,11 +142,11 @@ function Navbar({ onLoginClick }: NavbarProps) {
             </div>
 
             {/* Right Side - Extreme Right */}
-            <div className="flex items-center gap-4 flex-shrink-0 absolute right-4 lg:relative lg:right-0">
+            <div className="flex items-center gap-4 flex-shrink-0 absolute right-4 min-[1440px]:relative min-[1440px]:right-0">
               {/* Mobile Menu Toggle */}
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden p-2 rounded-lg hover:bg-black/5 transition-colors duration-200"
+                className="min-[1440px]:hidden p-2 rounded-lg hover:bg-black/5 transition-colors duration-200"
                 aria-label="Toggle menu"
               >
                 <svg

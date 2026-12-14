@@ -106,7 +106,7 @@ export default function PortfolioSection() {
   };
 
   return (
-    <section ref={sectionRef} className="relative py-20 lg:py-28 px-6 bg-[#003459] overflow-hidden">
+    <section id="portfolio" ref={sectionRef} className="relative py-20 lg:py-28 px-6 bg-[#003459] overflow-hidden">
       {/* Faded Background Image */}
       <div className="absolute inset-0 opacity-[0.08]">
         <div 

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-const WHATSAPP_NUMBER = '2348143617840';
+const WHATSAPP_NUMBER = '2347030103285';
 const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=Hi%20Pelinks%20team!`;
 
 function FloatingActions() {

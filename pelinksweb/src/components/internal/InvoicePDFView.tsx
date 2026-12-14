@@ -10,6 +10,7 @@ export default function InvoicePDFView() {
   const [lineItems, setLineItems] = useState<any[]>([]);
   const [client, setClient] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [payments, setPayments] = useState<any[]>([]);
 
   useEffect(() => {
     const fetchInvoice = async () => {
@@ -32,8 +33,45 @@ export default function InvoicePDFView() {
           .order('order_index');
 
         setLineItems(itemsData || []);
+
+        const { data: paymentsData } = await supabase
+          .from('invoice_payments')
+          .select('*')
+          .eq('invoice_id', id)
+          .order('paid_at', { ascending: true });
+
+        setPayments(paymentsData || []);
       } catch (error) {
         console.error('Error fetching invoice:', error);
+        const sampleInvoice = {
+          invoice_number: 'PSL/INV/2025/001',
+          date: '2025-01-05',
+          due_date: '2025-01-20',
+          status: 'pending',
+          currency: 'NGN',
+          payment_terms: '70% upfront, 30% on completion',
+          notes: 'This is a sample invoice preview.',
+        } as any;
+
+        const sampleClient = {
+          name: 'Acme Industries',
+          company: 'Acme HQ',
+          address: '123 Sample Street',
+          city: 'Lagos',
+          email: 'billing@acme.test',
+          phone: '+234 800 000 0000',
+        } as any;
+
+        const sampleItems = [
+          { description: 'LED Facia Sign', quantity: 2, unit_price: 250000 },
+          { description: 'Pylon Signage', quantity: 1, unit_price: 450000 },
+          { description: 'Installation & Logistics', quantity: 1, unit_price: 150000 },
+        ];
+
+        setInvoice(sampleInvoice);
+        setClient(sampleClient);
+        setLineItems(sampleItems);
+        setPayments([]);
       } finally {
         setLoading(false);
       }
@@ -72,6 +110,8 @@ export default function InvoicePDFView() {
   const subtotal = lineItems.reduce((sum, item) => sum + item.quantity * item.unit_price, 0);
   const vat = subtotal * 0.075;
   const total = subtotal + vat;
+  const paymentsTotal = payments.reduce((sum, p) => sum + (p.amount || 0), 0);
+  const balance = Math.max(total - paymentsTotal, 0);
 
   return (
     <div className="bg-[#001829] min-h-screen p-8">
@@ -217,18 +257,46 @@ export default function InvoicePDFView() {
               <span className="text-[#BFC7CE]">Amount Paid:</span>
               <span className="font-semibold text-green-400">
                 {invoice.currency === 'NGN' ? '₦' : '$'}
-                {invoice.paid_amount?.toLocaleString() || '0'}
+                {paymentsTotal.toLocaleString()}
               </span>
             </div>
             <div className="flex justify-between py-2">
               <span className="text-[#BFC7CE]">Balance Due:</span>
               <span className="font-semibold text-orange-400">
                 {invoice.currency === 'NGN' ? '₦' : '$'}
-                {invoice.balance?.toLocaleString() || '0'}
+                {balance.toLocaleString()}
               </span>
             </div>
           </div>
         </div>
+
+        {payments.length > 0 && (
+          <div className="mb-12 pb-12 border-b border-[#007EA7] border-opacity-30">
+            <h3 className="text-lg font-bold text-[#007EA7] mb-4">Payment History</h3>
+            <div className="space-y-2">
+              {payments.map((p) => (
+                <div
+                  key={p.id}
+                  className="flex items-center justify-between bg-[#002D4A] border border-[#007EA7] border-opacity-20 rounded px-4 py-3"
+                >
+                  <div>
+                    <p className="text-[#F5F5F5] font-semibold text-sm">
+                      {invoice.currency === 'NGN' ? '₦' : '$'}
+                      {p.amount?.toLocaleString()} · {p.method?.replace('_', ' ')}
+                    </p>
+                    <p className="text-[#BFC7CE] text-xs">
+                      {new Date(p.paid_at).toLocaleDateString()} {p.reference ? `· ${p.reference}` : ''}
+                    </p>
+                    {p.note && <p className="text-[#BFC7CE] text-xs mt-1">{p.note}</p>}
+                  </div>
+                  <span className="text-[#BFC7CE] text-xs">
+                    {p.created_at ? new Date(p.created_at).toLocaleString() : ''}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Payment Terms & Notes */}
         <div className="grid grid-cols-2 gap-8">
